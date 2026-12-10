@@ -1,0 +1,74 @@
+SotoDensity verification
+Lean 4.36.0. Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+
+The final theorem is conditional on SegmentRealization, the stated specialization of Corollary 8 of Hellouin de Menibus and Sablik (arXiv:1301.1998v2). The library proves its consequence for fair product input and the normalized finite-word distance.
+
+Targeted build with warnings as errors
+✔ [6320/6336] Built SotoDensity.Modes (6.9s)
+✔ [6322/6336] Built SotoDensity.Omega (6.8s)
+✔ [6324/6336] Built SotoDensity.Binary (6.0s)
+✔ [6326/6336] Built SotoDensity.Distance (8.1s)
+✔ [6328/6336] Built SotoDensity.Counterexample (8.3s)
+✔ [6330/6336] Built SotoDensity.Segment (8.5s)
+✔ [6332/6336] Built SotoDensity.Conjecture (6.7s)
+✔ [6334/6336] Built SotoDensity (6.7s)
+Build completed successfully (6336 jobs).
+
+Kernel replay of every proof module from its imports
+Replaying SotoDensity
+Replaying SotoDensity.Binary
+Replaying SotoDensity.Conjecture
+Replaying SotoDensity.Counterexample
+Replaying SotoDensity.Distance
+Replaying SotoDensity.Modes
+Replaying SotoDensity.Omega
+Replaying SotoDensity.Segment
+Completed 8 module replays.
+
+Axiom check for all 30 public theorems
+'SotoDensity.Rule.continuous_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.Rule.run_constant' does not depend on any axioms
+'SotoDensity.one_clopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.flip_clopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.event_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.Rule.continuous_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.Rule.push_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.density_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.density_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.change_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.word01_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.refutes_fair_finite_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.constants_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.emulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.density_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.density_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.excludes_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.soto_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.evolved_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.fair_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.light_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.change_eq_word_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.modes_converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.converges_of_equivalent_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.observable_limitSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.invariant_limitSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.observable_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.continuous_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.segment_compact_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SotoDensity.mesh_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All proof-library sources passed the scan for placeholders, custom axioms, unsafe declarations and native_decide. The verification helper invokes the toolchain checker.
+
+Independent finite checks
+Common-window and padded-window distances agree in 768 exact rule/time cases.
+Of four maps on constant configurations, only the identity preserves the grid onto itself.
+
+Proof source SHA-256
+c73fd5793fcdc89a6589664c1b8a6e47b2d3065c1f71bf1a04fa45c1ae6f90e0  SotoDensity.lean
+136bc4c07aaa5f8a6a260deb8f1ed1464d1871c429117c3f667eb4d7b3521776  SotoDensity/Binary.lean
+8114a27727e9f65d268ab8f6d9d432d3b34daf43116a659e3b786929caa621b6  SotoDensity/Conjecture.lean
+ed75a3b9e3877cce0f860f0c5477c7de2e71c4dd54778f1d3ba089ddd1eacd4c  SotoDensity/Counterexample.lean
+673d017fec4bab87d4d3e448f0231d431d2390b7446523af270b09059ebff786  SotoDensity/Distance.lean
+0263e60e765ccefa3a839050babc6bbd84e8bfced63bf7afa5265e98c96cd51d  SotoDensity/Modes.lean
+c7d976b26034d20f0a1827164dc8413d2b38454734b3656189e45497961c7103  SotoDensity/Omega.lean
+06a90d62a395de8a9114e70e277922f614464fce24cc74a7910322722f798831  SotoDensity/Segment.lean

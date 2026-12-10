@@ -1,0 +1,143 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rare flips and a density that never settles}}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\zero}{\mathbf 0}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Rare flips and a density that never settles}
+\end{center}
+
+Start with an infinite row of independent fair coin tosses, writing heads as
+$1$ and tails as $0$. At each time step, every site updates its bit using
+the same rule and a fixed number of neighbors on either side. Suppose the
+chance that the bit at the origin flips on the next step tends to zero.
+Must the probability of seeing a $1$ there settle down?
+
+It can keep drifting. We show that for some binary cellular automaton,
+this probability comes arbitrarily close to $0$ at arbitrarily late times,
+and also arbitrarily close to $1/2$. In fact, every value in between is a
+limit along some sequence of times. The example follows from a 2013
+theorem of Hellouin de Menibus and Sablik~\cite{hds}.
+
+\paragraph{The conjecture.}
+Write $F$ for the update rule and $X$ for the starting row. At time $n$,
+the one-site density $c_n$ and the flip probability $D_n$ are
+\[
+  c_n=\Pr[(F^nX)_0=1],\qquad
+  D_n=\Pr[(F^{n+1}X)_0\ne(F^nX)_0].
+\]
+Both outputs depend on a finite window of the starting row. Every word
+on that window has the same probability, so $D_n$ is exactly the fraction
+of input words on which the two outputs disagree. Fuk\'s and G\'omez
+Soto call $D_n\to0$ \emph{asymptotic emulation of the identity}.
+Their Conjecture~1 asks whether the density of every such rule has the
+form $c_n\sim\sum_{j=1}^k a_j\lambda_j^n$, where the coefficients and
+bases can be complex and $|\lambda_j|\le1$~\cite{fgs}. We address the
+finite-radius formulation. The restriction to elementary rules of radius
+one remains open here.
+
+\paragraph{What a late-time observer sees.}
+Consider a simple random row. With probability $s$ the entire row is ones,
+and otherwise the entire row is zeros. Call its distribution $\mu_s$.
+One site has probability $s$ of showing a one. Two adjacent sites always
+agree. We use the family
+\[
+   K=\{\mu_s:0\le s\le 1/2\},\qquad
+   \mu_s=(1-s)\delta_{\zero}+s\delta_{\one},
+\]
+where $\zero$ and $\one$ are the two constant rows.
+Corollary~8 of Hellouin de Menibus and Sablik gives a finite-radius binary
+rule whose distributions at late times have exactly $K$ as their limit
+set. Here convergence of distributions means that the probability of
+each finite pattern converges. Thus along suitable times a fixed window
+looks nearly all zeros, and along other times it looks like an equal
+mixture of an all-zero and an all-one window. We check the hypotheses
+of the corollary on the next page.
+
+\paragraph{Why flips become rare.}
+One update maps $K$ onto itself. To see this, take a sequence of times
+along which the distribution converges. Looking one step later gives the
+updated limit, since the next value of any finite window depends on
+another finite window. Conversely, the distributions one step earlier
+have a convergent subsequence by compactness, and one update takes its
+limit to the limit we started with.
+
+A constant row must update to a constant row. The all-zero row is fixed because
+its point mass lies in $K$, whereas the point mass on the all-one row does
+not. If the all-one row also updated to zeros, one update would send
+every member of $K$ to the same point. This would contradict surjectivity.
+Both constant rows are therefore fixed.
+\newpage
+A flip at the origin can be detected in a finite window, and its
+probability is zero under every $\mu_s$. If $D_n$ stayed above some
+$\varepsilon>0$ along an infinite sequence of times, a convergent
+subsequence would give a member of $K$ with flip probability at least
+$\varepsilon$. Hence $D_n\to0$. Reading the bit at the origin gives
+$c_n$ with limit points exactly $[0,1/2]$, because its probability under
+$\mu_s$ is $s$. Also, $|c_{n+1}-c_n|\le D_n$ because a change in the chance
+of seeing a one can come only from sites that flip.
+
+\paragraph{Why complex exponentials cannot describe the drift.}
+A finite exponential sum can oscillate forever. For example,
+$(1+(-1)^n)/2$ alternates between zero and one. The extra information
+here is that the changes from one step to the next tend to zero.
+
+\begin{lemma}
+If $S_n=\sum_{j=1}^k a_j\lambda_j^n$ and $S_{n+1}-S_n\to0$, then $S_n$
+converges.
+\end{lemma}
+\begin{proof}
+Induct on the number of terms. The empty sum converges, and any constant
+term can be set aside. Choose a remaining base $z\ne1$ and form
+$T_n=S_{n+1}-zS_n$. The term with base $z$ cancels. Writing
+$\Delta S_n=S_{n+1}-S_n$, we get
+$\Delta T_n=\Delta S_{n+1}-z\Delta S_n\to0$. The shorter sum $T_n$
+therefore converges by induction. Since $(1-z)S_n=T_n-\Delta S_n$ and
+$1-z\ne0$, $S_n$ converges as well.
+\end{proof}
+
+Suppose now that $c_n\sim S_n$ as conjectured. The bound $|\lambda_j|\le1$
+gives $|S_n|\le\sum_j|a_j|$, so asymptotic equivalence gives
+$c_n-S_n\to0$. It follows that $\Delta S_n\to0$. The lemma would force
+$S_n$ and $c_n$ to converge. The distinct limit points $0$ and $1/2$
+give the contradiction.
+
+\paragraph{Checking the 2013 theorem's hypotheses.}
+The fair starting law has full support and is shift-mixing. Every finite
+word has positive probability, and events on disjoint windows are
+independent. The family $K$ is a nonempty compact connected segment of
+shift-invariant laws. Every member gives the word $01$ probability zero.
+For the corollary's computability condition, use the grid $s=j/(2N)$,
+$0\le j\le N$. Each finite pattern has probability $0$, $1$, $s$ or $1-s$,
+so the grid approximates every pattern probability to within $1/(2N)$.
+Each grid law can itself be approximated by reading at a uniformly chosen
+position in the repeating word $0^{M(2N-j)}1^{Mj}$. A window of length
+$\ell$ can cross a boundary at no more than $2(\ell-1)$ positions per
+period, giving error at most $2(\ell-1)/(2NM)$. These effective
+approximations establish the required $\Sigma_2$ computability of $K$.
+
+\paragraph{Lean verification.}
+The library \texttt{SotoDensity} takes as its explicit premise the
+existence of a rule with limit set $K$, supplied by Corollary~8. Lean
+verifies the deduction from that premise to the counterexample, including
+the equality between flip probability and the authors' finite-word distance.
+
+\begin{thebibliography}{9}
+\bibitem{fgs} H. Fuk\'s and J. M. G\'omez Soto,
+\emph{Exponential convergence to equilibrium in cellular automata
+asymptotically emulating identity}, Complex Systems \textbf{23} (2014),
+1--26, Conjecture~1. \href{https://doi.org/10.25088/ComplexSystems.23.1.1}{doi:10.25088/ComplexSystems.23.1.1}.
+\bibitem{hds} B. Hellouin de Menibus and M. Sablik,
+\emph{Characterization of sets of limit measures after iteration of a
+cellular automaton on an initial measure}, Corollary~8, p.~36,
+7 February 2013. \href{https://arxiv.org/pdf/1301.1998v2#page=36}{arXiv:1301.1998v2}.
+\end{thebibliography}
+\end{document}

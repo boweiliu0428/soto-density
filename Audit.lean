@@ -1,0 +1,32 @@
+import SotoDensity
+
+#print axioms SotoDensity.Rule.continuous_run
+#print axioms SotoDensity.Rule.run_constant
+#print axioms SotoDensity.one_clopen
+#print axioms SotoDensity.flip_clopen
+#print axioms SotoDensity.event_continuous
+#print axioms SotoDensity.Rule.continuous_push
+#print axioms SotoDensity.Rule.push_atoms
+#print axioms SotoDensity.density_mixture
+#print axioms SotoDensity.density_atoms
+#print axioms SotoDensity.change_mixture
+#print axioms SotoDensity.word01_zero
+#print axioms SotoDensity.refutes_fair_finite_radius
+#print axioms SotoDensity.constants_fixed
+#print axioms SotoDensity.emulator
+#print axioms SotoDensity.density_limits
+#print axioms SotoDensity.density_steps
+#print axioms SotoDensity.excludes_modes
+#print axioms SotoDensity.soto_counterexample
+#print axioms SotoDensity.evolved_measure
+#print axioms SotoDensity.fair_cylinder
+#print axioms SotoDensity.light_cone
+#print axioms SotoDensity.change_eq_word_fraction
+#print axioms SotoDensity.modes_converge
+#print axioms SotoDensity.converges_of_equivalent_modes
+#print axioms SotoDensity.observable_limitSet
+#print axioms SotoDensity.invariant_limitSet
+#print axioms SotoDensity.observable_converges
+#print axioms SotoDensity.continuous_mixture
+#print axioms SotoDensity.segment_compact_connected
+#print axioms SotoDensity.mesh_bounds
