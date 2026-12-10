@@ -1,5 +1,7 @@
 # Rare flips and a density that never settles
 
+**Bowei Liu** · Department of Physics, Princeton University, Princeton, New Jersey 08544, USA
+
 Start with an infinite row of fair coin tosses and update each bit by the same local rule. Can the chance of a bit flipping on the next step tend to zero while the chance of seeing a one keeps drifting? Yes. A theorem from 2013 gives a binary cellular automaton for which every number from 0 to 1/2 is a limit point of that density.
 
 The note explains why this is a counterexample to the finite-radius conjecture of Fukś and Gómez Soto, including their allowance for complex exponential sums. [Read the note (PDF)](soto-note.pdf) · [LaTeX source](soto-note.tex)
